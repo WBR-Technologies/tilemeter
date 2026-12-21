@@ -36,7 +36,7 @@ Free · macOS 13.5 or later · No account needed
 
 ## What you get
 
-- 📊 **One tile for each limit.** 5-hour or rolling, weekly and monthly, side by side.
+- 📊 **One tile for each limit.** 5-hour or rolling, weekly and monthly, side by side, shown as the percentage used.
 - ⏳ **Countdowns.** See when each limit resets.
 - 🟩 **Clear at a glance.** A tile is green under 60%, orange from 60%, and red from 90% or when you hit the limit.
 - 🗂️ **A card for each plan.** Drag them into the order you like. Tilemeter remembers it.

@@ -5,7 +5,7 @@
     <clipPath id="c"><rect x="640" y="256" width="152" height="512" rx="48"/></clipPath>
   </defs>
   <rect x="100" y="100" width="824" height="824" rx="186" fill="#121318"/>
-  <g clip-path="url(#a)"><rect x="232" y="256" width="152" height="512" fill="#2a2d3a"/><rect x="232" y="532" width="152" height="236" fill="#55a67c"/></g>
-  <g clip-path="url(#b)"><rect x="436" y="256" width="152" height="512" fill="#2a2d3a"/><rect x="436" y="368" width="152" height="400" fill="#d58a5c"/></g>
-  <g clip-path="url(#c)"><rect x="640" y="256" width="152" height="512" fill="#2a2d3a"/><rect x="640" y="630" width="152" height="138" fill="#cf6a6a"/></g>
+  <g clip-path="url(#a)"><rect x="232" y="256" width="152" height="512" fill="#2a2d3a"/><rect x="232" y="532" width="152" height="236" fill="#337a57"/></g>
+  <g clip-path="url(#b)"><rect x="436" y="256" width="152" height="512" fill="#2a2d3a"/><rect x="436" y="368" width="152" height="400" fill="#ab5f2c"/></g>
+  <g clip-path="url(#c)"><rect x="640" y="256" width="152" height="512" fill="#2a2d3a"/><rect x="640" y="630" width="152" height="138" fill="#ab4447"/></g>
 </svg>
