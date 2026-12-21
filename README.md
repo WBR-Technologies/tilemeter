@@ -15,7 +15,7 @@ and when each limit resets.
 
 Free · macOS 13.5 or later · No account needed
 
-<sub>Not sure which one? Open the  Apple menu → <b>About This Mac</b>. "Chip: Apple M…" means the first button. "Processor: Intel" means the second.</sub>
+<sub>Not sure which one? Open the Apple menu → <b>About This Mac</b>. "Chip: Apple M…" means the first button. "Processor: Intel" means the second.</sub>
 
 <br>
 
