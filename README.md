@@ -6,8 +6,8 @@
 
 **Every AI plan limit, on one screen.**
 
-A free Mac menu bar app that shows how much of your AI coding plans you have used,
-and when each limit resets.
+A free Mac menu bar app for your AI subscription usage: how much of each coding plan
+you have used, and when each limit resets.
 
 <a href="https://github.com/WBR-Technologies/tilemeter/releases/latest/download/Tilemeter-AppleSilicon.dmg"><img src="docs/download-apple-silicon.svg" width="270" alt="Download Tilemeter for Macs with an Apple chip"></a>
 &nbsp;
@@ -38,7 +38,8 @@ Free · macOS 13.5 or later · No account needed
 
 - 📊 **One tile for each limit.** 5-hour or rolling, weekly and monthly, side by side.
 - ⏳ **Countdowns.** See when each limit resets.
-- 🟧 **Early warning.** A tile turns orange at 60% and red when the limit is reached.
+- 🟩 **Clear at a glance.** A tile is green under 60%, orange from 60%, and red from 90% or when you hit the limit.
+- 🗂️ **A card for each plan.** Drag them into the order you like. Tilemeter remembers it.
 - 🌗 **Light and dark.** Switch with one click.
 - 📌 **Lives in your menu bar.** No Dock icon, no window to manage.
 
@@ -64,6 +65,7 @@ Look for the three small tiles at the top right of your screen.
 | --- | --- |
 | See your usage | Click the menu bar icon |
 | Get the latest numbers | Click the refresh button ↻ |
+| Change the order of your plans | Drag a card up or down, or select its dotted handle and press ↑ or ↓ |
 | Change between light and dark | Click the sun or moon button |
 | Start it when your Mac starts | Right-click the icon → **Open at login** |
 | Quit | Right-click the icon → **Quit Tilemeter** |
