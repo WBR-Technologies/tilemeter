@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilemeter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%3E%20%3Cdefs%3E%20%3CclipPath%20id%3D%22a%22%3E%3Crect%20x%3D%22232%22%20y%3D%22256%22%20width%3D%22152%22%20height%3D%22512%22%20rx%3D%2248%22/%3E%3C/clipPath%3E%20%3CclipPath%20id%3D%22b%22%3E%3Crect%20x%3D%22436%22%20y%3D%22256%22%20width%3D%22152%22%20height%3D%22512%22%20rx%3D%2248%22/%3E%3C/clipPath%3E%20%3CclipPath%20id%3D%22c%22%3E%3Crect%20x%3D%22640%22%20y%3D%22256%22%20width%3D%22152%22%20height%3D%22512%22%20rx%3D%2248%22/%3E%3C/clipPath%3E%20%3C/defs%3E%20%3Crect%20x%3D%22100%22%20y%3D%22100%22%20width%3D%22824%22%20height%3D%22824%22%20rx%3D%22186%22%20fill%3D%22%23121318%22/%3E%20%3Cg%20clip-path%3D%22url%28%23a%29%22%3E%3Crect%20x%3D%22232%22%20y%3D%22256%22%20width%3D%22152%22%20height%3D%22512%22%20fill%3D%22%232a2d3a%22/%3E%3Crect%20x%3D%22232%22%20y%3D%22532%22%20width%3D%22152%22%20height%3D%22236%22%20fill%3D%22%234fe39b%22/%3E%3C/g%3E%20%3Cg%20clip-path%3D%22url%28%23b%29%22%3E%3Crect%20x%3D%22436%22%20y%3D%22256%22%20width%3D%22152%22%20height%3D%22512%22%20fill%3D%22%232a2d3a%22/%3E%3Crect%20x%3D%22436%22%20y%3D%22368%22%20width%3D%22152%22%20height%3D%22400%22%20fill%3D%22%23ffaa4d%22/%3E%3C/g%3E%20%3Cg%20clip-path%3D%22url%28%23c%29%22%3E%3Crect%20x%3D%22640%22%20y%3D%22256%22%20width%3D%22152%22%20height%3D%22512%22%20fill%3D%22%232a2d3a%22/%3E%3Crect%20x%3D%22640%22%20y%3D%22630%22%20width%3D%22152%22%20height%3D%22138%22%20fill%3D%22%23ff6b73%22/%3E%3C/g%3E%20%3C/svg%3E">
+<script>
+  // Dark is the default. The theme is set before the page paints so there is no flash.
+  try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch {}
+</script>
+<style>
+@font-face{font-family:Bricolage;font-weight:400;src:url(fonts/bricolage-400.woff2) format('woff2')}@font-face{font-family:Bricolage;font-weight:600;src:url(fonts/bricolage-600.woff2) format('woff2')}@font-face{font-family:Bricolage;font-weight:800;src:url(fonts/bricolage-800.woff2) format('woff2')}
+:root{color-scheme:light;--bg:#fff;--ink:#17171c;--muted:#5d5f6b;--tile:#fff;--stripe:#e4e5eb;--card:#f2f3f6;--fill:#4fe39b;--hot:#ffaa4d;--full:#ff6b73;--on-fill:#17171c}
+[data-theme=dark]{color-scheme:dark;--bg:#121318;--ink:#f2f3f7;--muted:#a6a9b6;--tile:#272a35;--stripe:#2f3240;--card:#1b1d25;--fill:#4fe39b;--hot:#ffaa4d;--full:#ff6b73;--on-fill:#17171c}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:Bricolage,-apple-system,sans-serif;line-height:1.3;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh}
+.app{container-type:inline-size;max-width:1440px;margin:0 auto;padding:clamp(14px,2.8vw,40px) clamp(14px,3.3vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:clamp(5px,.8cqw,10px)}
+.brand img{width:clamp(34px,4.6cqw,62px);height:clamp(34px,4.6cqw,62px);margin-left:clamp(-7px,-.6cqw,-4px);flex:none}
+h1{font-size:clamp(19px,2.9cqw,39px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.brand p{font-size:clamp(11px,1.19cqw,16px);color:var(--muted)}
+.controls{display:flex;align-items:center;gap:clamp(2px,.6cqw,8px)}
+.updated{font-size:clamp(12px,1.34cqw,18px);color:var(--muted);margin-right:6px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;border-radius:8px}
+.icon-btn{width:clamp(30px,3cqw,40px);height:clamp(30px,3cqw,40px);display:grid;place-items:center}
+.icon-btn:hover{background:var(--tile)}
+.icon-btn svg{width:56%;height:56%}
+.icon-btn[data-busy=true] svg{animation:spin .9s linear infinite}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+:focus-visible{outline:2px solid #6f8cff;outline-offset:2px}
+.app{position:relative;--gap:clamp(5px,.75cqw,10px);--pad:clamp(6px,.75cqw,10px);--grip:18px}
+.heads,.row{display:grid;grid-template-columns:clamp(104px,20cqw,270px) repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+.heads{grid-template-columns:var(--grip) clamp(104px,20cqw,270px) repeat(3,minmax(0,1fr));padding:0 var(--pad);margin-top:clamp(10px,2.1cqw,28px)}
+.cards{display:flex;flex-direction:column;gap:clamp(8px,1cqw,14px);margin-top:6px}
+.card{display:grid;grid-template-columns:var(--grip) minmax(0,1fr);column-gap:var(--gap);padding:var(--pad);background:var(--card);border-radius:clamp(12px,1.3cqw,18px);cursor:grab;user-select:none;-webkit-user-select:none}
+.rows{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.grip{align-self:stretch;display:grid;place-items:center;color:var(--muted);cursor:grab;touch-action:none;border-radius:6px}
+.grip:hover{background:var(--tile);color:var(--ink)}
+.grip svg{width:18px;height:18px}
+.unit{align-self:end;font-size:clamp(11px,1.19cqw,16px);color:var(--muted);white-space:nowrap}
+.who{touch-action:none}
+.who img{pointer-events:none}
+.card.slot{outline:2px dashed #6f8cff;outline-offset:-2px}
+.card.slot>*{visibility:hidden}
+.card.ghost{position:absolute;z-index:10;margin:0;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font-size:clamp(11px,1.34cqw,18px);font-weight:800;padding-left:clamp(8px,1.6cqw,22px);align-self:end}
+.who{display:flex;align-items:center;gap:clamp(7px,1.2cqw,16px);min-width:0}
+.who img{width:clamp(26px,3.57cqw,48px);height:clamp(26px,3.57cqw,48px);border-radius:26%;flex:none}
+h3{font-size:clamp(13px,1.86cqw,25px);font-weight:800;line-height:1.15}
+.who p{font-size:clamp(11px,1.19cqw,16px);color:var(--muted)}
+.tile{position:relative;overflow:hidden;background:var(--tile);border-radius:clamp(8px,.9cqw,12px);min-height:clamp(64px,9.4cqw,126px);padding:0 clamp(7px,1.3cqw,22px);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bar{position:absolute;inset:0 auto 0 0;background:var(--fill);transition:width .45s ease}
+.hot .bar{background:var(--hot)}.full .bar{background:var(--full)}
+.over{position:absolute;inset:0;display:flex;flex-direction:inherit;align-items:inherit;justify-content:inherit;gap:inherit;padding:inherit;color:var(--on-fill);transition:clip-path .45s ease}
+.tile b{font-size:clamp(23px,4.3cqw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.reset{display:flex;align-items:center;gap:.25em;font-size:clamp(12px,1.56cqw,21px);font-weight:600;white-space:nowrap}
+.reset svg{width:1em;height:1em;flex:none}
+.over .reset{color:#000}
+.na{background:repeating-linear-gradient(135deg,var(--tile) 0 10px,var(--stripe) 10px 20px)}
+.foot{margin-top:clamp(8px,1.4cqw,18px);font-size:clamp(11.5px,1.19cqw,16px);color:var(--muted)}
+.foot p+p{margin-top:4px}
+html.panel body{min-height:0;overflow-x:hidden}
+.panel .app{padding:12px 16px 16px}
+@container (max-width:560px){
+  .tile{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+  h2{padding-left:4px}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <img src="icons/tilemeter.svg" alt="">
+      <div><h1>Tilemeter</h1><p>AI Subscription usage</p></div>
+    </div>
+    <div class="controls">
+      <span class="updated" id="updated" aria-live="polite">Not updated yet</span>
+      <button class="icon-btn" id="refresh" type="button" title="Refresh" aria-label="Refresh usage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-4.6L21 9M21 14a9 9 0 0 1-15 4.6L3 15"/><path d="M21 3v6h-6M3 21v-6h6"/></svg></button>
+      <button class="icon-btn" id="theme" type="button" title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="heads"><span></span><p class="unit">Shown as % used</p><h2 aria-hidden="true">5-hour or rolling</h2><h2 aria-hidden="true">Weekly</h2><h2 aria-hidden="true">Monthly</h2></div>
+  <main class="cards" id="cards"></main>
+  <div class="sr" id="moved" aria-live="polite"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const ICONS = { claude: 'icons/claude.png', codex: 'icons/codex.png', opencode: 'icons/opencode.png', antigravity: 'icons/antigravity.png' };
+const PLANS = { claude: 'Claude Code', codex: 'Codex', opencode: 'OpenCode', antigravity: 'Antigravity' };
+const IDS = Object.keys(PLANS);
+const RESET_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v4l3 2"/></svg>';
+const data = {};          // latest answer per plan
+const app = window.webkit?.messageHandlers?.panel; // set only inside the Mac menu bar app
+let loading = false;
+let lastLoad = 0;
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (value, options) => new Intl.DateTimeFormat('en-US', options).format(new Date(value)).replace(/\b(AM|PM)\b/, (m) => m.toLowerCase());
+
+/** Time left, leaving out any part that is zero: 5h, 2h 15m, 6d, 6d 4h. */
+function timeLeft(iso) {
+  const total = Math.round((new Date(iso) - Date.now()) / 60000);
+  if (total < 1) return 'now';
+  const d = Math.floor(total / 1440), h = Math.floor(total / 60) % 24, m = total % 60;
+  if (d) return h ? `${d}d ${h}h` : `${d}d`;
+  if (h) return m ? `${h}h ${m}m` : `${h}h`;
+  return `${m}m`;
+}
+
+function tile(meter, problem) {
+  if (problem) return `<div class="tile na" title="${esc(problem.detail)}"><b>?</b><span class="reset">${esc(problem.short)}</span></div>`;
+  if (!meter) return '<span></span>';
+  if (meter.resetsAt && Date.now() - new Date(meter.resetsAt) > 120000) {
+    return '<div class="tile na" title="This window has reset. Refresh to read the new one."><b>?</b><span class="reset">Has reset</span></div>';
+  }
+  const used = Math.max(0, Math.min(100, Number(meter.usedPct) || 0));
+  const rounded = Math.round(used); // colour by the number on screen
+  const level = meter.limited || rounded >= 90 ? 'full' : rounded >= 60 ? 'hot' : '';
+  const shown = used > 0 && used < 1 ? '&lt;1' : Math.round(used);
+  let note = '';
+  if (meter.resetsAt) {
+    const when = `Resets ${fmt(meter.resetsAt, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}`;
+    note = `<span class="reset" title="${esc(when)}" aria-label="Resets in ${esc(timeLeft(meter.resetsAt))}">${RESET_ICON}${timeLeft(meter.resetsAt)}</span>`;
+  } else if (used === 0) note = '<span class="reset">Not used</span>';
+  const text = `<b>${shown}%</b>${note}`;
+  return `<div class="tile ${level}"><div class="bar" style="width:${used}%"></div>${text}<div class="over" aria-hidden="true" style="clip-path:inset(0 ${100 - used}% 0 0)">${text}</div></div>`;
+}
+
+const SHORT = { 'signed-out': 'Signed out', expired: 'Sign in again', 'not-installed': 'Not installed', unavailable: 'Unavailable', offline: 'No server' };
+
+/** One row per plan, except that each Antigravity model group gets its own row. */
+function rows() {
+  const out = [];
+  for (const id of IDS) {
+    const d = data[id];
+    const sub = (d?.plan ?? '').replace(/ plan$/i, '');
+    if (!d || (d.status !== 'ok' && d.status !== 'stale')) {
+      const problem = d ? { short: SHORT[d.status] ?? 'Unavailable', detail: d.error ?? '' } : { short: 'Loading', detail: 'Loading' };
+      out.push({ id, sub, cells: [[null, problem], [null, problem], [null, null]] });
+      continue;
+    }
+    const groups = new Map();
+    for (const meter of d.meters) {
+      const group = id === 'antigravity' ? meter.label.split(' · ')[0] : sub;
+      if (!groups.has(group)) groups.set(group, [null, null, null]);
+      const column = { '5h': 0, rolling: 0, weekly: 1, monthly: 2 }[meter.window];
+      if (column !== undefined && !groups.get(group)[column]) groups.get(group)[column] = meter;
+    }
+    if (!groups.size) groups.set(sub, [null, null, null]);
+    for (const [group, meters] of groups) out.push({ id, sub: group, cells: meters.map((m) => [m, null]) });
+  }
+  return out;
+}
+
+/** Anything a tile can't say: warnings, stale readings, errors and limits outside the three columns. */
+function footnotes() {
+  const notes = [];
+  for (const id of IDS) {
+    const d = data[id];
+    if (!d) continue;
+    if (d.warning) notes.push(`${PLANS[id]}: ${d.warning.message} ${d.warning.hint ?? ''}`);
+    else if (d.error) notes.push(`${PLANS[id]}: ${d.status === 'stale' ? 'showing the last reading. ' : ''}${d.error} ${d.hint ?? ''}`);
+    const seen = new Set();
+    for (const meter of d.meters ?? []) {
+      const key = `${id === 'antigravity' ? meter.label.split(' · ')[0] : id}:${{ '5h': 0, rolling: 0, weekly: 1, monthly: 2 }[meter.window]}`;
+      if (key.endsWith('undefined') || seen.has(key)) notes.push(`${PLANS[id]}, ${meter.label}: ${Math.round(meter.usedPct)}% used`);
+      seen.add(key);
+    }
+  }
+  return notes;
+}
+
+/* Cards --------------------------------------------------------------------- */
+
+const GRIP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+const cards = {};         // one element per subscription, kept for the life of the page
+
+function savedOrder() {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('order')) ?? []; } catch {}
+  if (!Array.isArray(saved)) saved = [];
+  const known = [...new Set(saved.filter((id) => IDS.includes(id)))];
+  return [...known, ...IDS.filter((id) => !known.includes(id))];
+}
+
+const currentOrder = () => [...document.querySelectorAll('#cards .card')].map((card) => card.dataset.id);
+
+function saveOrder() {
+  try { localStorage.setItem('order', JSON.stringify(currentOrder())); } catch {}
+}
+
+function buildCards() {
+  for (const id of savedOrder()) {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.dataset.id = id;
+    card.setAttribute('aria-label', PLANS[id]);
+    card.innerHTML = `<button class="grip" type="button" title="Drag to sort" aria-label="Move ${PLANS[id]}. Use the up and down arrow keys.">${GRIP}</button><div class="rows"></div>`;
+    cards[id] = card;
+    $('#cards').append(card);
+  }
+}
+
+function fillCards() {
+  const all = rows();
+  for (const id of IDS) {
+    cards[id].querySelector('.rows').innerHTML = all.filter((row) => row.id === id).map((row) =>
+      `<div class="row"><div class="who"><img src="${ICONS[id]}" alt=""><div><h3>${PLANS[id]}</h3><p>${esc(row.sub)}</p></div></div>` +
+      row.cells.map(([meter, problem]) => tile(meter, problem)).join('') + '</div>').join('');
+  }
+}
+
+/** Reorder the cards, sliding each one from where it was to where it lands. */
+function reorder(change) {
+  const list = [...document.querySelectorAll('#cards .card')];
+  const before = new Map(list.map((card) => [card, card.getBoundingClientRect()]));
+  change();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const [card, was] of before) {
+    const now = card.getBoundingClientRect();
+    const dx = was.left - now.left, dy = was.top - now.top;
+    if (dx || dy) card.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 180, easing: 'ease-out' });
+  }
+}
+
+/** Put a card at the place its neighbour holds now. */
+function moveTo(card, target) {
+  const forward = Boolean(card.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+  reorder(() => (forward ? target.after(card) : target.before(card)));
+}
+
+let drag = null;
+
+function startDrag(event) {
+  const card = event.target.closest('#cards .card');
+  if (!card || event.button !== 0 || drag) return;
+  // By touch, only the handle and the name start a drag, so the page can still scroll.
+  if (event.pointerType === 'touch' && !event.target.closest('.grip, .who')) return;
+  drag = { card, y: event.clientY, start: currentOrder(), ghost: null };
+  addEventListener('pointermove', moveDrag);
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', cancelDrag);
+}
+
+function moveDrag(event) {
+  const dy = event.clientY - drag.y;
+  if (!drag.ghost) {
+    if (Math.abs(dy) < 5) return;
+    const box = drag.card.getBoundingClientRect(), page = $('.app').getBoundingClientRect();
+    const ghost = drag.card.cloneNode(true);
+    ghost.classList.add('ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    Object.assign(ghost.style, { left: `${box.left - page.left}px`, top: `${box.top - page.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+    $('.app').append(ghost);
+    drag.ghost = ghost;
+    drag.top = box.top - page.top;
+    drag.card.classList.add('slot');
+    document.body.classList.add('dragging');
+  }
+  drag.ghost.style.top = `${drag.top + dy}px`;
+
+  // offsetTop ignores the sliding animation, so cards can't flicker back and forth.
+  const middle = (card) => card.offsetTop + card.offsetHeight / 2;
+  const top = drag.ghost.offsetTop, bottom = top + drag.ghost.offsetHeight;
+  const before = drag.card.previousElementSibling, after = drag.card.nextElementSibling;
+  if (after && bottom > middle(after)) moveTo(drag.card, after);
+  else if (before && top < middle(before)) moveTo(drag.card, before);
+}
+
+function endDrag() {
+  if (!drag) return;
+  removeEventListener('pointermove', moveDrag);
+  removeEventListener('pointerup', endDrag);
+  removeEventListener('pointercancel', cancelDrag);
+  drag.ghost?.remove();
+  drag.card.classList.remove('slot');
+  document.body.classList.remove('dragging');
+  drag = null;
+  saveOrder();
+  tellApp();
+}
+
+function cancelDrag() {
+  if (!drag) return;
+  const { start } = drag;
+  reorder(() => start.forEach((id) => $('#cards').append(cards[id])));
+  endDrag();
+}
+
+function keyMove(event) {
+  if (event.key === 'Escape') return cancelDrag();
+  const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+  const grip = event.target.closest?.('.grip');
+  if (!step || !grip || drag) return;
+  event.preventDefault();
+  const card = grip.closest('.card');
+  const list = [...document.querySelectorAll('#cards .card')];
+  const target = list[list.indexOf(card) + step];
+  if (!target) return;
+  moveTo(card, target);
+  grip.focus();
+  saveOrder();
+  $('#moved').textContent = `${PLANS[card.dataset.id]} is now ${currentOrder().indexOf(card.dataset.id) + 1} of ${IDS.length}.`;
+}
+
+function render() {
+  fillCards();
+  $('#foot').innerHTML = footnotes().map((n) => `<p>${esc(n)}</p>`).join('');
+  const stamps = IDS.map((id) => data[id]?.source?.fetchedAt).filter(Boolean).sort();
+  if (stamps.length) $('#updated').textContent = `Last updated ${fmt(stamps.at(-1), { hour: 'numeric', minute: '2-digit' })}`;
+  tellApp();
+}
+
+/** The Mac app sizes its drop-down to the page and matches its theme. */
+function tellApp() {
+  app?.postMessage({ theme: document.documentElement.dataset.theme, height: Math.ceil($('.app').getBoundingClientRect().height) });
+}
+
+/* Reading usage ------------------------------------------------------------- */
+
+async function read(id, fresh) {
+  const response = await fetch(`/api/usage/${id}${fresh ? '?refresh=1' : ''}`, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+function failed(id, message) {
+  data[id] = data[id]?.meters?.length
+    ? { ...data[id], status: 'stale', warning: null, error: message, hint: null }
+    : { status: 'offline', meters: [], error: message };
+}
+
+async function load(fresh = false) {
+  if (loading) return;
+  loading = true;
+  $('#refresh').dataset.busy = 'true';
+  await Promise.all(IDS.map(async (id) => {
+    try { data[id] = await read(id, fresh); }
+    catch { failed(id, 'The local usage server did not answer.'); }
+    render();
+  }));
+  loading = false;
+  lastLoad = Date.now();
+  $('#refresh').dataset.busy = 'false';
+}
+
+/* Start --------------------------------------------------------------------- */
+
+$('#refresh').addEventListener('click', () => load(true));
+$('#theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch {}
+  tellApp();
+});
+
+/** Called by the Mac app each time the drop-down opens, and by its Refresh now menu item. */
+window.onPanelOpen = (force) => {
+  render();
+  if (force || Date.now() - lastLoad > 20000) load(Boolean(force));
+};
+
+if (app) document.documentElement.classList.add('panel');
+buildCards();
+$('#cards').addEventListener('pointerdown', startDrag);
+addEventListener('keydown', keyMove);
+render();
+load();
+setInterval(load, 60000);
+setInterval(() => { if (!loading) render(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - lastLoad > 20000) load(); });
+</script>
+</body>
+</html>

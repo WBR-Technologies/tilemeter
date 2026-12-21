@@ -1,0 +1,5 @@
+build/
+dist/
+_old/
+*.log
+.DS_Store

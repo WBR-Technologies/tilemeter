@@ -1,0 +1,61 @@
+name: Build and release
+
+# Every push to main builds fresh DMGs and publishes them as the latest release.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pick the next version number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh release list --exclude-drafts --limit 200 --json tagName -q '.[].tagName' | sed -n 's/^v1\.0\.//p' | sort -n | tail -1)
+          echo "VERSION=1.0.$(( ${last:--1} + 1 ))" >> "$GITHUB_ENV"
+
+      - name: Build for Apple silicon
+        run: mac-app/build.sh arm64 "$VERSION"
+
+      - name: Build for Intel
+        run: mac-app/build.sh x86_64 "$VERSION"
+
+      - name: Check the app starts and stops cleanly
+        run: |
+          build/arm64/dmg/Tilemeter.app/Contents/MacOS/Tilemeter &
+          app=$!
+          for attempt in $(seq 1 60); do
+            curl -fs -m 2 http://127.0.0.1:47470/api/health && break
+            sleep 1
+          done
+          curl -fs -m 2 http://127.0.0.1:47470/api/health | grep -q '"tilemeter"'
+          curl -fs -m 5 http://127.0.0.1:47470/ | grep -q '<title>Tilemeter</title>'
+          kill "$app"
+          sleep 5
+          if curl -fs -m 2 http://127.0.0.1:47470/api/health; then
+            echo "The server kept running after the app quit." >&2
+            exit 1
+          fi
+
+      - name: Publish the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release upload "v$VERSION" dist/*.dmg --clobber
+          else
+            gh release create "v$VERSION" dist/*.dmg --target "$GITHUB_SHA" --latest \
+              --title "Tilemeter $VERSION" --notes-file .github/release-notes.md
+          fi
