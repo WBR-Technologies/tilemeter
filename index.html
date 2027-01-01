@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-mode="used">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tilemeter</title>
+  <link rel="icon" href="/icons/tilemeter.svg">
+  <link rel="stylesheet" href="/ui/dashboard.css">
+  <script type="module" src="/ui/app.mjs"></script>
+</head>
+<body>
+  <div class="app">
+    <div id="dashboard">
+      <header>
+        <h1 class="logo">
+          <img class="on-dark" src="/icons/tilemeter-on-dark.svg" alt="Tilemeter" width="886" height="177">
+          <img class="on-light" src="/icons/tilemeter-on-light.svg" alt="Tilemeter" width="886" height="177">
+        </h1>
+        <div class="status">
+          <span id="updated" aria-live="polite">Checking usage…</span>
+          <button id="refresh" type="button" title="Refresh usage" aria-label="Refresh usage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-4.6L21 9M21 14a9 9 0 0 1-15 4.6L3 15M21 3v6h-6M3 21v-6h6"/></svg>
+          </button>
+        </div>
+        <button id="settings" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="preferences">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 4.1.7-2h3.4l.7 2 1.5.7 2-.9 2.4 2.4-.9 2 .6 1.4 2.1.7v3.2l-2.1.7-.6 1.5.9 2-2.4 2.4-2-.9-1.5.6-.7 2.1h-3.4l-.7-2.1-1.5-.6-2 .9-2.4-2.4.9-2-.6-1.5-2.1-.7v-3.2L4 9.7l.6-1.4-.9-2 2.4-2.4 2 .9z"/><circle cx="12" cy="12" r="3.5"/></svg>
+        </button>
+      </header>
+      <main>
+        <table id="subscriptions" aria-label="Subscription usage">
+          <thead hidden><tr>
+            <th scope="col">Subscription</th>
+            <th scope="col">5-hour / rolling</th>
+            <th scope="col">Weekly</th>
+            <th scope="col">Monthly</th>
+          </tr></thead>
+        </table>
+        <section id="empty" aria-labelledby="empty-title" hidden>
+          <h2 id="empty-title">No supported tools on this Mac</h2>
+          <p>Install any of these and sign in. It shows up on its own.</p>
+          <ul></ul>
+        </section>
+        <div id="notes" role="status"></div>
+      </main>
+    </div>
+    <section id="preferences" aria-labelledby="settings-title" inert>
+      <div class="settings-title">
+        <h2 id="settings-title">Settings</h2>
+        <button class="action" id="done" type="button">Done</button>
+      </div>
+      <div class="setting">
+        <div>
+          <h3 id="appearance">Appearance</h3>
+          <p id="theme-description"></p>
+        </div>
+        <div class="switch" id="theme" role="group" aria-labelledby="appearance">
+          <button type="button" data-appearance="light" title="Light" aria-label="Light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          </button>
+          <button type="button" data-appearance="dark" title="Dark" aria-label="Dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+          </button>
+          <button type="button" data-appearance="system" title="System" aria-label="System">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3m-4 0h8"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="setting">
+        <div>
+          <h3 id="display-label">Usage display</h3>
+          <p>Show how much of each limit you’ve used or have left.</p>
+        </div>
+        <div class="switch" id="display-mode" role="group" aria-labelledby="display-label">
+          <button type="button" data-mode="used" aria-pressed="true">Used</button>
+          <button type="button" data-mode="left" aria-pressed="false">Left</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div>
+          <h3 id="resets-label">Reset times</h3>
+          <p>Show the time left until a limit resets, or the time it happens.</p>
+        </div>
+        <div class="switch" id="reset-times" role="group" aria-labelledby="resets-label">
+          <button type="button" data-resets="left" aria-pressed="true">Time left</button>
+          <button type="button" data-resets="clock" aria-pressed="false">Clock time</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div>
+          <label for="login">Start at login</label>
+          <p id="login-info">Open Tilemeter automatically when you log in to your Mac.</p>
+          <button id="approve" type="button" hidden>Open Login Items</button>
+        </div>
+        <button id="login" role="switch" type="button" aria-label="Start at login" aria-describedby="login-info" aria-checked="false" disabled></button>
+      </div>
+      <div class="setting">
+        <div>
+          <h3 id="version">Tilemeter</h3>
+          <p id="update-status" role="status">Check for a new version.</p>
+        </div>
+        <button class="action" id="update" type="button">Check for Updates</button>
+      </div>
+      <p role="status" id="settings-error"></p>
+    </section>
+    <div class="sr-only" id="announcement" aria-live="polite"></div>
+  </div>
+  <template id="reset-icon">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5M12 7v5l3 2"/></svg>
+  </template>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60" viewBox="0 0 300 60">
+  <rect x=".5" y=".5" width="299" height="59" rx="13.5" fill="#fbfaf5" stroke="#20272142"/>
+  <g fill="none" stroke="#202721" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 17v20M26 30l8 8 8-8M24 44h20"/></g>
+  <text x="62" y="27" fill="#202721" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700">Download for Intel</text>
+  <text x="62" y="46" fill="#515952" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">Macs with an Intel processor</text>
+</svg>

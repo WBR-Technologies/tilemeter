@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Tilemeter</title>
+  <rect x="102" y="102" width="820" height="820" rx="184" fill="#242b26"/>
+  <g transform="translate(192.2 224.2) scale(31.98)">
+    <circle cx="2.5" cy="4" r="1.55" fill="#FDC463"/>
+    <rect x="6" y="2.65" width="8.5" height="2.7" rx="1.35" fill="#FDC463"/>
+    <rect x="15.9" y="3.22" width="2.85" height="1.56" rx="0.78" fill="#606471"/>
+    <circle cx="2.5" cy="9" r="1.55" fill="#50D99C"/>
+    <rect x="6" y="7.65" width="12.75" height="2.7" rx="1.35" fill="#50D99C"/>
+    <circle cx="2.5" cy="14" r="1.55" fill="#FE7A6F"/>
+    <rect x="6" y="12.65" width="4.75" height="2.7" rx="1.35" fill="#FE7A6F"/>
+    <rect x="12.15" y="13.22" width="6.6" height="1.56" rx="0.78" fill="#606471"/>
+  </g>
+</svg>

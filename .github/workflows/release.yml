@@ -1,0 +1,55 @@
+name: Release Tilemeter
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tilemeter-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'WBR-Technologies/tilemeter' && github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 25
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Number this release
+        run: echo "VERSION=1.0.$((GITHUB_RUN_NUMBER-1))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Test providers and dashboard
+        run: node --test tests/*.test.mjs
+      - name: Build and verify both Mac downloads
+        run: |
+          mac-app/build.sh arm64 "$VERSION"
+          mac-app/build.sh x86_64 "$VERSION"
+          tests/smoke.sh
+          for file in dist/*.dmg; do hdiutil verify "$file"; done
+      - name: Sign updates for Apple silicon and Intel
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: mac-app/sign-updates.sh "$VERSION"
+      - name: Publish verified downloads together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An old run must never move latest backwards.
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+            echo "A newer push is already queued."
+            exit 0
+          fi
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --latest \
+            --title "Tilemeter $VERSION" --notes-file .github/release-notes.md \
+            dist/Tilemeter-{AppleSilicon,Intel}.dmg dist/appcast-{AppleSilicon,Intel}.xml dist/SHA256SUMS
